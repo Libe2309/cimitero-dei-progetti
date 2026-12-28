@@ -1,0 +1,159 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.55;
+  color: #eee8dd;
+  background: #111214;
+  --surface: #1b1c20;
+  --border: #414047;
+  --muted: #bbb3ae;
+  --gold: #e8c68b;
+  --heading: Georgia, 'Times New Roman', serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; }
+h1, h2, h3, h4, p, dl, dd { margin: 0; }
+a { color: inherit; text-underline-offset: .2em; }
+input, button { font: inherit; }
+:focus-visible { outline: 3px solid #ffdc9f; outline-offset: 4px; }
+
+.page {
+  width: min(100% - 2rem, 72rem);
+  margin-inline: auto;
+  padding-block: clamp(1.5rem, 6vw, 5rem) 4rem;
+  overflow-wrap: anywhere;
+}
+
+.hero {
+  position: relative;
+  padding: clamp(1.25rem, 5vw, 4rem);
+  border: 1px solid var(--border);
+  border-top: 3px solid #a68a62;
+  border-radius: .75rem;
+  background: radial-gradient(ellipse at 90% 30%, #302a28, transparent 56%), var(--surface);
+}
+
+.hero h1 {
+  max-width: 13ch;
+  font: normal clamp(2.4rem, 8vw, 5.5rem)/1 var(--heading);
+  letter-spacing: -.045em;
+}
+
+.hero > p {
+  max-width: 50ch;
+  margin-top: 1.25rem;
+  color: var(--muted);
+}
+
+.hero-ornament { display: none; }
+
+@media (min-width: 58rem) {
+  .hero-ornament {
+    position: absolute;
+    inset: 3rem 3.5rem 3rem auto;
+    display: grid;
+    place-items: center;
+    width: 21%;
+    border: 1px solid #6a5949;
+    border-radius: 50% 50% .25rem .25rem / 38% 38% .25rem .25rem;
+    box-shadow: inset 0 0 0 .45rem #252226, inset 0 0 0 .5rem #5b4f46;
+    background: linear-gradient(145deg, #39312d, #211f23 68%);
+  }
+
+  .hero-ornament span { position: relative; width: 4.5rem; height: 6rem; }
+  .hero-ornament span::before,
+  .hero-ornament span::after { content: ''; position: absolute; background: #8d7459; }
+  .hero-ornament span::before { width: .3rem; height: 100%; left: calc(50% - .15rem); }
+  .hero-ornament span::after { height: .3rem; width: 100%; top: 31%; }
+}
+
+.search { max-width: 34rem; margin-top: 2rem; }
+.search label { display: block; margin-bottom: .5rem; font-weight: 650; }
+.search-controls { display: flex; flex-wrap: wrap; gap: .75rem; }
+
+.search input, .search button {
+  min-height: 3rem;
+  padding: .6rem .9rem;
+  border: 1px solid transparent;
+  border-radius: .35rem;
+}
+
+.search input {
+  flex: 1 1 12rem;
+  min-width: 0;
+  background: #131418;
+  border-color: #817881;
+  color: inherit;
+}
+
+.search button {
+  flex: 1 0 auto;
+  background: var(--gold);
+  color: #201911;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.search button:hover { background: #f3d9aa; }
+.search-status p:not(.visually-hidden) { margin-top: 1.25rem; }
+.search-error { color: #ffb6b0; }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.results { margin-top: 2.75rem; }
+.results h2 { font: normal clamp(1.7rem, 4vw, 2.5rem)/1.2 var(--heading); }
+.category { margin-top: 2rem; }
+.category--pantheon { --category-color: #e8c68b; }
+.category--vivi { --category-color: #a7d4af; }
+.category--terapia-intensiva { --category-color: #f4ae9e; }
+.category--cimitero { --category-color: #c4b8dd; }
+
+.category h3 {
+  padding-bottom: .65rem;
+  border-bottom: 1px solid var(--border);
+  color: var(--category-color);
+  font: normal 1.55rem/1.2 var(--heading);
+}
+
+.category-count { color: var(--muted); font: normal .9rem system-ui, sans-serif; }
+
+.repository-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: 1rem;
+  padding: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+}
+
+.repository-card {
+  height: 100%;
+  padding: 1.15rem;
+  border: 1px solid var(--border);
+  border-radius: .5rem;
+  background: var(--surface);
+}
+
+.repository-card h4 { font-size: 1.15rem; line-height: 1.4; }
+.repository-card a:hover { color: var(--category-color); }
+.repository-details { display: grid; gap: .45rem; margin-top: .9rem; font-size: .9rem; }
+.repository-details > div { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: .5rem; }
+.repository-details dt { color: var(--muted); }
+
+.epitaph {
+  margin-top: 1.15rem;
+  padding: .6rem 0 .6rem .8rem;
+  border-inline-start: 2px solid var(--category-color);
+  color: var(--category-color);
+  font: italic 1.05rem/1.5 var(--heading);
+}
