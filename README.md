@@ -1,5 +1,7 @@
 # Cimitero dei progetti
 
+[Prova l’app online](https://libe2309.github.io/cimitero-dei-progetti/)
+
 Inserisci un nome utente GitHub per scoprire quali repository pubblici sono ancora attivi, quali sono conclusi e quali riposano da tempo. L’app usa React, TypeScript in modalità strict, Vite e CSS. Le richieste partono dal browser e non richiedono un backend o un token GitHub.
 
 ## Avvio in locale
