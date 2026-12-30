@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import type { RepositoryCategory } from '../domain/classifyRepository';
 import type { Repository } from '../types';
 import { RepositoryCard } from './RepositoryCard';
@@ -17,9 +18,25 @@ interface RepositoryResultsProps {
 }
 
 export function RepositoryResults({ username, repositories }: RepositoryResultsProps) {
+  const [copyMessage, setCopyMessage] = useState('');
+
+  async function copySearchLink() {
+    setCopyMessage('');
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyMessage('Link copiato negli appunti.');
+    } catch {
+      setCopyMessage('Impossibile copiare il link. Copia l’indirizzo dalla barra del browser.');
+    }
+  }
+
   return (
     <section className="results" aria-labelledby="repository-results">
-      <h2 id="repository-results">Repository di {username} ({repositories.length})</h2>
+      <div className="results-header">
+        <h2 id="repository-results">Repository di {username} ({repositories.length})</h2>
+        <button className="copy-link" type="button" onClick={copySearchLink}>Copia link</button>
+      </div>
+      <p className="copy-status" role="status">{copyMessage}</p>
       {categories.map(({ id, label }) => {
         const group = repositories.filter((repository) => repository.category === id);
         if (group.length === 0) return null;
