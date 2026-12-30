@@ -112,6 +112,19 @@ input, button { font: inherit; }
 
 .results { margin-top: 2.75rem; }
 .results h2 { font: normal clamp(1.7rem, 4vw, 2.5rem)/1.2 var(--heading); }
+.results-header { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
+.copy-link {
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid var(--gold);
+  border-radius: .35rem;
+  background: var(--surface);
+  color: var(--gold);
+  font-weight: 650;
+  cursor: pointer;
+}
+.copy-link:hover { background: var(--gold); color: #201911; }
+.copy-status:not(:empty) { margin-top: .5rem; color: var(--muted); }
 .category { margin-top: 2rem; }
 .category--pantheon { --category-color: #e8c68b; }
 .category--vivi { --category-color: #a7d4af; }
