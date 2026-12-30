@@ -18,9 +18,10 @@ const categories = [
 interface RepositoryResultsProps {
   username: string;
   repositories: ClassifiedRepository[];
+  searchedAt: number;
 }
 
-export function RepositoryResults({ username, repositories }: RepositoryResultsProps) {
+export function RepositoryResults({ username, repositories, searchedAt }: RepositoryResultsProps) {
   const [copyMessage, setCopyMessage] = useState('');
   const groups = categories.map((category) => {
     const repositoriesInCategory = repositories.filter((repository) => repository.category === category.id);
@@ -66,7 +67,11 @@ export function RepositoryResults({ username, repositories }: RepositoryResultsP
             <ul className="repository-grid" role="list">
               {group.map((repository, index) => (
                 <li key={repository.id}>
-                  <RepositoryCard repository={repository} epitaph={id === 'cimitero' ? getEpitaph(index) : undefined} />
+                  <RepositoryCard
+                    repository={repository}
+                    searchedAt={searchedAt}
+                    epitaph={id === 'cimitero' ? getEpitaph(index) : undefined}
+                  />
                 </li>
               ))}
             </ul>

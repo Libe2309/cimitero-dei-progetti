@@ -1,3 +1,4 @@
+import { daysSincePush } from '../domain/classifyRepository';
 import type { Repository } from '../types';
 
 const dateFormatter = new Intl.DateTimeFormat('it-IT', {
@@ -14,10 +15,13 @@ function RepositoryDate({ value }: { value: string }) {
 
 interface RepositoryCardProps {
   repository: Repository;
+  searchedAt: number;
   epitaph?: string;
 }
 
-export function RepositoryCard({ repository, epitaph }: RepositoryCardProps) {
+export function RepositoryCard({ repository, searchedAt, epitaph }: RepositoryCardProps) {
+  const elapsedDays = Math.max(0, daysSincePush(repository.pushed_at, searchedAt));
+
   return (
     <article className="repository-card">
       <h4><a href={repository.html_url}>{repository.name}</a></h4>
@@ -32,7 +36,12 @@ export function RepositoryCard({ repository, epitaph }: RepositoryCardProps) {
         </div>
         <div>
           <dt>Ultimo aggiornamento</dt>
-          <dd><RepositoryDate value={repository.pushed_at} /></dd>
+          <dd>
+            <RepositoryDate value={repository.pushed_at} />
+            {Number.isFinite(elapsedDays) && (
+              <span className="repository-age"> · {elapsedDays} {elapsedDays === 1 ? 'giorno' : 'giorni'} fa</span>
+            )}
+          </dd>
         </div>
       </dl>
       {epitaph && (

@@ -209,6 +209,7 @@ input, button { font: inherit; }
 .repository-details { display: grid; gap: .45rem; margin-top: .9rem; font-size: .9rem; }
 .repository-details > div { display: grid; grid-template-columns: min(52%, 10rem) minmax(0, 1fr); gap: .5rem; }
 .repository-details dt { color: var(--muted); }
+.repository-age { color: var(--muted); }
 
 .epitaph {
   margin-top: 1.15rem;
