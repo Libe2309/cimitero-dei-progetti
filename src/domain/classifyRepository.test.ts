@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { classifyRepository } from './classifyRepository';
+import { classifyRepository, nextZone } from './classifyRepository';
 
 const now = Date.parse('2026-01-01T12:00:00Z');
 
@@ -26,5 +26,19 @@ describe('classificazione dei repository', () => {
   it('richiede il topic esatto per accedere al Pantheon', () => {
     const repository = { pushed_at: '2024-01-01T12:00:00Z', topics: ['quasi-completato'] };
     expect(classifyRepository(repository, now)).toBe('cimitero');
+  });
+});
+
+describe('giorni al prossimo cambio di zona', () => {
+  it('conta fino al giorno in cui inizia la categoria successiva', () => {
+    expect(nextZone('vivi', 54)).toEqual({ destination: 'terapia-intensiva', days: 37 });
+    expect(nextZone('vivi', 90)).toEqual({ destination: 'terapia-intensiva', days: 1 });
+    expect(nextZone('terapia-intensiva', 365)).toEqual({ destination: 'cimitero', days: 1 });
+  });
+
+  it('omette il conto alla rovescia nelle zone finali o senza una data valida', () => {
+    expect(nextZone('pantheon', 54)).toBeNull();
+    expect(nextZone('cimitero', 366)).toBeNull();
+    expect(nextZone('vivi', NaN)).toBeNull();
   });
 });
