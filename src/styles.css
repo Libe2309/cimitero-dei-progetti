@@ -176,6 +176,7 @@ input, button { font: inherit; }
 }
 
 .category-count { color: var(--muted); font: normal .9rem system-ui, sans-serif; }
+.category-description { margin-top: .55rem; color: var(--muted); font-size: .9rem; }
 
 .repository-grid {
   display: grid;
@@ -206,7 +207,7 @@ input, button { font: inherit; }
 .repository-card h4 { font-size: 1.15rem; line-height: 1.4; }
 .repository-card a:hover { color: var(--category-color); }
 .repository-details { display: grid; gap: .45rem; margin-top: .9rem; font-size: .9rem; }
-.repository-details > div { display: grid; grid-template-columns: minmax(0, 7rem) minmax(0, 1fr); gap: .5rem; }
+.repository-details > div { display: grid; grid-template-columns: min(52%, 10rem) minmax(0, 1fr); gap: .5rem; }
 .repository-details dt { color: var(--muted); }
 
 .epitaph {
