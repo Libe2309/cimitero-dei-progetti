@@ -91,7 +91,7 @@ function App() {
 
   return (
     <main className="page">
-      <header className="hero">
+      <header className={state.status === 'idle' ? 'hero' : 'hero hero--compact'}>
         <div className="hero-ornament" aria-hidden="true"><span /></div>
         <h1>Cimitero dei progetti</h1>
         <p>Scopri quali repository pubblici di un utente GitHub sono ancora attivi, quali sono conclusi e quali riposano da tempo.</p>
@@ -118,7 +118,7 @@ function App() {
           ? <p>Nessun repository pubblico non fork trovato per {state.username}.</p>
           : <p className="visually-hidden">{state.repositories.length} repository trovati per {state.username}.</p>)}
       </div>
-      {state.status === 'success' && state.repositories.length > 0 && (
+      {state.status === 'success' && (
         <RepositoryResults username={state.username} repositories={state.repositories} />
       )}
     </main>

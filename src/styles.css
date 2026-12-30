@@ -96,6 +96,17 @@ input, button { font: inherit; }
 }
 
 .search button:hover { background: #f3d9aa; }
+.hero--compact {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: clamp(1rem, 3vw, 1.65rem);
+}
+.hero--compact h1 { max-width: none; font-size: clamp(1.7rem, 4vw, 2.45rem); }
+.hero--compact .hero-ornament, .hero--compact > p { display: none; }
+.hero--compact .search { flex: 1 1 25rem; margin-top: 0; }
 .search-status p:not(.visually-hidden) { margin-top: 1.25rem; }
 .search-error { color: #ffb6b0; }
 
@@ -110,7 +121,7 @@ input, button { font: inherit; }
   white-space: nowrap;
 }
 
-.results { margin-top: 2.75rem; }
+.results { margin-top: clamp(1.5rem, 4vw, 2.75rem); }
 .results h2 { font: normal clamp(1.7rem, 4vw, 2.5rem)/1.2 var(--heading); }
 .results-header { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; }
 .copy-link {
@@ -130,6 +141,32 @@ input, button { font: inherit; }
 .category--vivi { --category-color: #a7d4af; }
 .category--terapia-intensiva { --category-color: #f4ae9e; }
 .category--cimitero { --category-color: #c4b8dd; }
+
+.category-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: .55rem;
+  list-style: none;
+  margin: .85rem 0 0;
+  padding: 0;
+}
+.category-summary li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .25rem .5rem;
+  padding: .5rem .65rem;
+  border: 1px solid var(--border);
+  border-inline-start: 2px solid var(--category-color);
+  border-radius: .3rem;
+  background: var(--surface);
+  color: var(--muted);
+  font-size: .85rem;
+}
+.category-summary strong { color: var(--category-color); }
+.category-summary .summary-empty { border-inline-start-color: var(--border); }
+.category-summary .summary-empty, .category-summary .summary-empty strong { color: #a19aa1; }
 
 .category h3 {
   padding-bottom: .65rem;
@@ -156,6 +193,15 @@ input, button { font: inherit; }
   border-radius: .5rem;
   background: var(--surface);
 }
+
+.category--cimitero .repository-card {
+  padding-top: 48px;
+  border-color: #655b75;
+  border-radius: 120px 120px 8px 8px;
+  background: linear-gradient(180deg, #2b2632, var(--surface) 66%);
+}
+
+.category--cimitero .repository-card h4 { text-align: center; }
 
 .repository-card h4 { font-size: 1.15rem; line-height: 1.4; }
 .repository-card a:hover { color: var(--category-color); }
