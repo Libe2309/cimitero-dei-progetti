@@ -31,7 +31,7 @@ export function RepositoryCard({ repository, epitaph }: RepositoryCardProps) {
           <dd><RepositoryDate value={repository.created_at} /></dd>
         </div>
         <div>
-          <dt>Ultimo push</dt>
+          <dt>Ultimo aggiornamento</dt>
           <dd><RepositoryDate value={repository.pushed_at} /></dd>
         </div>
       </dl>

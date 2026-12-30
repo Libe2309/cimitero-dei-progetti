@@ -6,12 +6,14 @@ import { RepositoryCard } from './RepositoryCard';
 
 export type ClassifiedRepository = Repository & { category: RepositoryCategory };
 
-const categories: { id: RepositoryCategory; label: string }[] = [
-  { id: 'pantheon', label: 'Pantheon' },
-  { id: 'vivi', label: 'Vivi' },
-  { id: 'terapia-intensiva', label: 'In terapia intensiva' },
-  { id: 'cimitero', label: 'Al cimitero' },
-];
+const pantheonHint = <>Aggiungi il topic <code>completato</code> a un repository su GitHub per farlo entrare qui.</>;
+
+const categories = [
+  { id: 'pantheon', label: 'Pantheon', description: pantheonHint },
+  { id: 'vivi', label: 'Vivi', description: 'Repository aggiornati negli ultimi 90 giorni.' },
+  { id: 'terapia-intensiva', label: 'In terapia intensiva', description: 'Ultimo aggiornamento tra 91 e 365 giorni fa.' },
+  { id: 'cimitero', label: 'Al cimitero', description: 'Ultimo aggiornamento più di 365 giorni fa.' },
+] as const;
 
 interface RepositoryResultsProps {
   username: string;
@@ -20,11 +22,12 @@ interface RepositoryResultsProps {
 
 export function RepositoryResults({ username, repositories }: RepositoryResultsProps) {
   const [copyMessage, setCopyMessage] = useState('');
-  const groups = categories.map(({ id, label }) => {
-    const repositoriesInCategory = repositories.filter((repository) => repository.category === id);
-    if (id === 'cimitero') repositoriesInCategory.sort((a, b) => a.id - b.id);
-    return { id, label, repositories: repositoriesInCategory };
+  const groups = categories.map((category) => {
+    const repositoriesInCategory = repositories.filter((repository) => repository.category === category.id);
+    if (category.id === 'cimitero') repositoriesInCategory.sort((a, b) => a.id - b.id);
+    return { ...category, repositories: repositoriesInCategory };
   });
+  const pantheonIsEmpty = !repositories.some((repository) => repository.category === 'pantheon');
 
   async function copySearchLink() {
     setCopyMessage('');
@@ -51,13 +54,15 @@ export function RepositoryResults({ username, repositories }: RepositoryResultsP
           </li>
         ))}
       </ul>
+      {pantheonIsEmpty && <p className="category-description"><strong>Pantheon.</strong> {pantheonHint}</p>}
       <p className="copy-status" role="status">{copyMessage}</p>
-      {groups.map(({ id, label, repositories: group }) => {
+      {groups.map(({ id, label, description, repositories: group }) => {
         if (group.length === 0) return null;
 
         return (
           <section className={`category category--${id}`} key={id} aria-labelledby={`category-${id}`}>
             <h3 id={`category-${id}`}>{label} <span className="category-count">({group.length})</span></h3>
+            <p className="category-description">{description}</p>
             <ul className="repository-grid" role="list">
               {group.map((repository, index) => (
                 <li key={repository.id}>
