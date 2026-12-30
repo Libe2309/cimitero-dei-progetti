@@ -2,6 +2,8 @@
 
 [Prova l’app online](https://libe2309.github.io/cimitero-dei-progetti/)
 
+![La ricerca di torvalds con il riepilogo, le categorie e le schede ad arco](screenshot.png)
+
 Inserisci un nome utente GitHub per scoprire quali repository pubblici sono ancora attivi, quali sono conclusi e quali riposano da tempo. L’app usa React, TypeScript in modalità strict, Vite e CSS. Le richieste partono dal browser e non richiedono un backend o un token GitHub.
 
 ## Avvio in locale
@@ -34,7 +36,7 @@ Le regole si applicano in quest’ordine. I giorni sono periodi interi di 24 ore
 | In terapia intensiva | Sono trascorsi da 91 a 365 giorni. |
 | Al cimitero | Sono trascorsi almeno 366 giorni. |
 
-Ogni scheda mostra il link al repository, il linguaggio, la data di creazione e quella dell’ultimo push. La data è formattata in italiano con riferimento all’ora UTC. Solo le schede al cimitero hanno un epitaffio. L’ID numerico di GitHub seleziona la frase, che rimane la stessa anche dopo un cambio di nome.
+Ogni scheda mostra il link al repository, il linguaggio, la data di creazione e quella dell’ultimo push. La data è formattata in italiano con riferimento all’ora UTC. Le schede al cimitero hanno un epitaffio. Sono ordinate per ID GitHub e ricevono le frasi a turno, senza ripetizioni fino a esaurire l’elenco. A parità di risultati, ogni scheda mantiene la stessa frase.
 
 - [`src/api/github.ts`](src/api/github.ts) gestisce richieste, paginazione ed errori.
 - [`src/domain/`](src/domain/) contiene classificazione, test ed epitaffi.
