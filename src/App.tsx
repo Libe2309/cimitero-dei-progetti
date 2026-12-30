@@ -8,7 +8,7 @@ import { classifyRepository } from './domain/classifyRepository';
 type SearchState =
   | { status: 'idle' }
   | { status: 'loading' }
-  | { status: 'success'; repositories: ClassifiedRepository[]; username: string }
+  | { status: 'success'; repositories: ClassifiedRepository[]; username: string; searchedAt: number }
   | { status: 'error'; message: string };
 
 function errorMessage(error: unknown): string {
@@ -49,6 +49,7 @@ function App() {
       setState({
         status: 'success',
         username: requestedUsername,
+        searchedAt: now,
         repositories: repositories.map((repository) => ({
           ...repository,
           category: classifyRepository(repository, now),
@@ -119,7 +120,7 @@ function App() {
           : <p className="visually-hidden">{state.repositories.length} repository trovati per {state.username}.</p>)}
       </div>
       {state.status === 'success' && (
-        <RepositoryResults username={state.username} repositories={state.repositories} />
+        <RepositoryResults username={state.username} repositories={state.repositories} searchedAt={state.searchedAt} />
       )}
     </main>
   );
