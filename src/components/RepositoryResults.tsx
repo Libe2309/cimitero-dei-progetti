@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import type { RepositoryCategory } from '../domain/classifyRepository';
+import { getEpitaph } from '../domain/epitaph';
 import type { Repository } from '../types';
 import { RepositoryCard } from './RepositoryCard';
 
@@ -19,6 +20,11 @@ interface RepositoryResultsProps {
 
 export function RepositoryResults({ username, repositories }: RepositoryResultsProps) {
   const [copyMessage, setCopyMessage] = useState('');
+  const groups = categories.map(({ id, label }) => {
+    const repositoriesInCategory = repositories.filter((repository) => repository.category === id);
+    if (id === 'cimitero') repositoriesInCategory.sort((a, b) => a.id - b.id);
+    return { id, label, repositories: repositoriesInCategory };
+  });
 
   async function copySearchLink() {
     setCopyMessage('');
@@ -34,20 +40,28 @@ export function RepositoryResults({ username, repositories }: RepositoryResultsP
     <section className="results" aria-labelledby="repository-results">
       <div className="results-header">
         <h2 id="repository-results">Repository di {username} ({repositories.length})</h2>
-        <button className="copy-link" type="button" onClick={copySearchLink}>Copia link</button>
+        {repositories.length > 0 && (
+          <button className="copy-link" type="button" onClick={copySearchLink}>Copia link</button>
+        )}
       </div>
+      <ul className="category-summary" aria-label="Riepilogo per categoria" role="list">
+        {groups.map(({ id, label, repositories: group }) => (
+          <li className={`category--${id}${group.length === 0 ? ' summary-empty' : ''}`} key={id}>
+            <span>{label}</span> <strong>{group.length}</strong>
+          </li>
+        ))}
+      </ul>
       <p className="copy-status" role="status">{copyMessage}</p>
-      {categories.map(({ id, label }) => {
-        const group = repositories.filter((repository) => repository.category === id);
+      {groups.map(({ id, label, repositories: group }) => {
         if (group.length === 0) return null;
 
         return (
           <section className={`category category--${id}`} key={id} aria-labelledby={`category-${id}`}>
             <h3 id={`category-${id}`}>{label} <span className="category-count">({group.length})</span></h3>
             <ul className="repository-grid" role="list">
-              {group.map((repository) => (
+              {group.map((repository, index) => (
                 <li key={repository.id}>
-                  <RepositoryCard repository={repository} showEpitaph={id === 'cimitero'} />
+                  <RepositoryCard repository={repository} epitaph={id === 'cimitero' ? getEpitaph(index) : undefined} />
                 </li>
               ))}
             </ul>

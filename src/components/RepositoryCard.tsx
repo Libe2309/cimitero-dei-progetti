@@ -1,4 +1,3 @@
-import { getEpitaph } from '../domain/epitaph';
 import type { Repository } from '../types';
 
 const dateFormatter = new Intl.DateTimeFormat('it-IT', {
@@ -15,10 +14,10 @@ function RepositoryDate({ value }: { value: string }) {
 
 interface RepositoryCardProps {
   repository: Repository;
-  showEpitaph: boolean;
+  epitaph?: string;
 }
 
-export function RepositoryCard({ repository, showEpitaph }: RepositoryCardProps) {
+export function RepositoryCard({ repository, epitaph }: RepositoryCardProps) {
   return (
     <article className="repository-card">
       <h4><a href={repository.html_url}>{repository.name}</a></h4>
@@ -36,8 +35,8 @@ export function RepositoryCard({ repository, showEpitaph }: RepositoryCardProps)
           <dd><RepositoryDate value={repository.pushed_at} /></dd>
         </div>
       </dl>
-      {showEpitaph && (
-        <p className="epitaph">«{getEpitaph(repository.id)}»</p>
+      {epitaph && (
+        <p className="epitaph">«{epitaph}»</p>
       )}
     </article>
   );
