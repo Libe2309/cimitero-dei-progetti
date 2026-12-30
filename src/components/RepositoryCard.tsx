@@ -1,4 +1,4 @@
-import { daysSincePush } from '../domain/classifyRepository';
+import { daysSincePush, nextZone, type RepositoryCategory } from '../domain/classifyRepository';
 import type { Repository } from '../types';
 
 const dateFormatter = new Intl.DateTimeFormat('it-IT', {
@@ -15,12 +15,14 @@ function RepositoryDate({ value }: { value: string }) {
 
 interface RepositoryCardProps {
   repository: Repository;
+  category: RepositoryCategory;
   searchedAt: number;
   epitaph?: string;
 }
 
-export function RepositoryCard({ repository, searchedAt, epitaph }: RepositoryCardProps) {
+export function RepositoryCard({ repository, category, searchedAt, epitaph }: RepositoryCardProps) {
   const elapsedDays = Math.max(0, daysSincePush(repository.pushed_at, searchedAt));
+  const transition = nextZone(category, elapsedDays);
 
   return (
     <article className="repository-card">
@@ -44,6 +46,12 @@ export function RepositoryCard({ repository, searchedAt, epitaph }: RepositoryCa
           </dd>
         </div>
       </dl>
+      {transition && (
+        <p className="repository-transition">
+          {transition.days === 1 ? 'Entro 1 giorno' : `Tra ${transition.days} giorni`}
+          {transition.destination === 'terapia-intensiva' ? ' in terapia intensiva' : ' al cimitero'}
+        </p>
+      )}
       {epitaph && (
         <p className="epitaph">«{epitaph}»</p>
       )}
