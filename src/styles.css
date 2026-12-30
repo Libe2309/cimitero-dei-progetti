@@ -210,6 +210,11 @@ input, button { font: inherit; }
 .repository-details > div { display: grid; grid-template-columns: min(52%, 10rem) minmax(0, 1fr); gap: .5rem; }
 .repository-details dt { color: var(--muted); }
 .repository-age { color: var(--muted); }
+.repository-transition {
+  margin-top: .75rem;
+  color: var(--category-color);
+  font-size: .85rem;
+}
 
 .epitaph {
   margin-top: 1.15rem;

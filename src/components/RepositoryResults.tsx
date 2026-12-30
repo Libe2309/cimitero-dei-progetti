@@ -69,6 +69,7 @@ export function RepositoryResults({ username, repositories, searchedAt }: Reposi
                 <li key={repository.id}>
                   <RepositoryCard
                     repository={repository}
+                    category={id}
                     searchedAt={searchedAt}
                     epitaph={id === 'cimitero' ? getEpitaph(index) : undefined}
                   />
