@@ -2,7 +2,7 @@
 
 [Prova l’app online](https://libe2309.github.io/cimitero-dei-progetti/)
 
-![La ricerca di torvalds con il riepilogo, le categorie e le schede ad arco](screenshot.png)
+![Risultati di torvalds con le descrizioni delle zone, il suggerimento del Pantheon e le schede ad arco](screenshot.png?v=6b38374)
 
 Inserisci un nome utente GitHub per scoprire quali repository pubblici sono ancora attivi, quali sono conclusi e quali riposano da tempo. L’app usa React, TypeScript in modalità strict, Vite e CSS. Le richieste partono dal browser e non richiedono un backend o un token GitHub.
 
